@@ -4,18 +4,18 @@ import Field from '../components/Field.jsx';
 import Icon from '../components/Icon.jsx';
 import { Button, Eyebrow, IconChip, Stripe } from '../components/ui.jsx';
 import { PageBanner } from '../components/sections.jsx';
-import { IMAGES } from '../data/products.js';
+import { IMAGES } from '../data/catalog.js';
 import { IMPORTED_BRAND_COUNT } from '../data/brands.js';
 import { submitForm, validate } from '../lib/forms.js';
 import usePageTitle from '../hooks/usePageTitle.js';
 
 const BUSINESS_TYPES = ['Grocery store', 'Supermarket', 'Restaurant / Caterer', 'Distributor', 'Other'];
-const INTERESTS = ['Frozen foods', 'Spices & masalas', 'Rice & grains', 'Snacks', 'Ayurveda & wellness'];
+const INTERESTS = ['Frozen seafood', 'Frozen vegetables', 'Frozen ready-to-eat', 'Spices & masalas', 'Rice & grains', 'Snacks', 'Ayurveda & wellness'];
 const EMPTY = { business: '', name: '', email: '', phone: '', type: BUSINESS_TYPES[0], city: '', interests: [], message: '' };
 const RULES = { business: 'required', name: 'required', email: 'email', phone: 'phone', city: 'required' };
 
 const BENEFITS = [
-  { icon: 'list', color: 'red', title: `${IMPORTED_BRAND_COUNT} brands, one order`, text: 'Frozen foods, spices, grains and more on a single invoice.' },
+  { icon: 'list', color: 'red', title: `${IMPORTED_BRAND_COUNT} brands, one order`, text: 'Frozen seafood, vegetables, spices, grains and more on a single invoice.' },
   { icon: 'dollar', color: 'green', title: 'Wholesale pricing', text: 'Trade prices and case quantities for registered businesses.' },
   { icon: 'calendar', color: 'blue', title: 'Scheduled deliveries', text: 'A regular delivery day so you can plan stock with confidence.' },
 ];
@@ -65,7 +65,7 @@ export default function BecomeCustomer() {
           <div className="stack" style={{ flex: '1 1 380px', minWidth: 0, gap: 40 }}>
             <Reveal className="stack" style={{ gap: 16 }}>
               <Eyebrow color="red">Why Buy From Us</Eyebrow>
-              <h2 className="h-section" style={{ fontSize: 'clamp(38px, 4vw, 54px)' }}>One supplier for your Kerala aisle</h2>
+              <h2 className="h-section" style={{ fontSize: 'clamp(38px, 4vw, 54px)' }}>One supplier for your frozen aisle</h2>
             </Reveal>
             <div className="stack" style={{ gap: 18 }}>
               {BENEFITS.map((b, i) => (

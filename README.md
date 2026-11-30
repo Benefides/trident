@@ -17,7 +17,8 @@ npm run preview   # serve the production build locally
 | --- | --- |
 | `/` | Home — hero carousel, value points, about summary, brochure band, featured products, stats, brand marquee, CTA |
 | `/about` | About Us — story, mission/vision/values, what sets us apart, brand marquee |
-| `/categories` | Categories — filterable Tasty Eats range, more categories, brochure band |
+| `/products` | Products — frozen range, product grid filtered by `?category=<slug>`, pantry categories, brochure band (`/categories` redirects here) |
+| `/products/:slug` | One product — photo, brand, pack size, storage, enquiry buttons, related products |
 | `/vendor-partners` | Vendor Partners — brand marquee, brand grid, "for brands" panel |
 | `/become-a-customer` | Trade account application form |
 | `/contact` | Contact cards, contact form, Google Map |
@@ -28,12 +29,20 @@ npm run preview   # serve the production build locally
 | --- | --- |
 | Phone, WhatsApp number, address, email, hours, brochure link | `src/data/site.js` |
 | Brand list and logos (add the KPN Ayurvedics logo here) | `src/data/brands.js` + `src/assets/brands/` |
-| Products, filters, "more categories" | `src/data/products.js` + `src/assets/products/` |
+| Categories and products (frozen seafood and vegetables are waiting for products and photos) | `src/data/catalog.js` + `src/assets/products/` |
 | Hero carousel slides and timing | `src/components/HeroCarousel.jsx` |
 | Chat assistant answers and quick replies | `src/lib/chatbot.js` |
 | Colours, fonts, spacing | `:root` variables at the top of `src/styles/global.css` |
 
 Placeholders still to fill are written as `[XX]`, `[YEAR]`, `[NUMBER]`, `[REGION]`, `[X]`, `[ADD BRANDS]`, `[DAYS · HOURS]` — search the `src` folder for `[`.
+
+## Moving to e-commerce
+
+The catalogue is already shaped for an online shop:
+
+- Pages read products only through `src/lib/catalog.js` (`getCategories`, `getProducts`, `getProduct`…). To sell online, point those functions at the shop backend (Shopify Storefront API, Medusa or your own API) and keep the same return shapes.
+- Every product has a permanent URL, `/products/<slug>`, and every category a `slug`. Don't change a slug once it is live, or search links and future cart links break.
+- Each product records its `brand`, `category` and `packSize`, and each category its `storage` (`frozen` / `ambient`), which a shop needs for filtering and for shipping frozen goods separately. Add `sku`, `price` and `caseSize` per product when pricing is ready; the price and Add to Cart button belong in `src/pages/ProductDetail.jsx`, where a comment marks the spot.
 
 ## Features
 

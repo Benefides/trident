@@ -5,13 +5,16 @@ import { Button, Eyebrow, IconChip, Parallax } from '../components/ui.jsx';
 import { BrochureBand, CheckItem, CtaCard, ProductCard } from '../components/sections.jsx';
 import Icon from '../components/Icon.jsx';
 import { Link } from 'react-router-dom';
-import { IMAGES, PRODUCTS } from '../data/products.js';
+import { IMAGES } from '../data/catalog.js';
 import { IMPORTED_BRAND_COUNT } from '../data/brands.js';
+import { getProducts } from '../lib/catalog.js';
 import usePageTitle from '../hooks/usePageTitle.js';
 
+const FEATURED = getProducts().slice(0, 7);
+
 const VALUES = [
-  { icon: 'star', color: 'red', title: 'Authentic Sourcing', text: 'Imported directly from established Kerala and South Indian brands your customers already trust.' },
-  { icon: 'truck', color: 'green', title: 'Frozen & Dry, One Order', text: 'Ready-to-eat frozen foods and pantry staples consolidated into a single shipment.' },
+  { icon: 'star', color: 'red', title: 'Direct Import', text: 'Imported directly from major brands like Double Horse — no middlemen between the maker and your shelf.' },
+  { icon: 'truck', color: 'green', title: 'Frozen First', text: 'Frozen seafood, vegetables and ready-to-eat foods, with pantry staples in the same shipment.' },
   { icon: 'shield', color: 'blue', title: 'Partner-First Service', text: 'Dependable supply, clear communication and dedicated support for every account.' },
 ];
 
@@ -65,17 +68,17 @@ export default function Home() {
           </Reveal>
           <Reveal dir="right" className="stack">
             <Eyebrow color="red">About Trident Exim</Eyebrow>
-            <h2 id="about-h" className="h-section">Bringing the flavours of Kerala to every shelf</h2>
+            <h2 id="about-h" className="h-section">Frozen foods and trusted brands, imported direct</h2>
             <p className="body-muted">
-              Based in Mount Prospect, Illinois, Trident Exim LLC directly imports and distributes authentic Indian food
-              products, with a focus on Kerala and South Indian brands. We work closely with manufacturers and retailers
-              to keep popular products in stock and introduce new favourites to the market.
+              Based in Mount Prospect, Illinois, Trident Exim LLC is a direct importer of major Indian food brands such as
+              Double Horse, specialising in frozen foods — seafood, vegetables and ready-to-eat favourites. We work closely
+              with manufacturers and retailers to keep popular products in stock and introduce new ones to the market.
             </p>
             <ul className="plain checklist">
-              <CheckItem>Frozen ready-to-eat range</CheckItem>
+              <CheckItem>Frozen seafood</CheckItem>
+              <CheckItem>Frozen vegetables</CheckItem>
+              <CheckItem>Frozen Kerala favourites</CheckItem>
               <CheckItem>Spices, grains &amp; pantry staples</CheckItem>
-              <CheckItem>Snacks &amp; vegetarian foods</CheckItem>
-              <CheckItem>Ayurveda &amp; wellness</CheckItem>
             </ul>
             <Button to="/about" variant="dark" icon="arrowRight" style={{ marginTop: 10 }}>Read More</Button>
           </Reveal>
@@ -84,8 +87,8 @@ export default function Home() {
 
       <BrochureBand
         image={IMAGES.porotta}
-        title="Everything Kerala. Delivered with care."
-        text="Browse our full range of frozen foods, spices, grains and pantry staples in one brochure."
+        title="Frozen and dry. One supplier."
+        text="Browse our frozen seafood, vegetables, ready-to-eat foods and pantry staples in one brochure."
       />
 
       {/* Featured products */}
@@ -96,19 +99,19 @@ export default function Home() {
               <Eyebrow color="green">What We Offer</Eyebrow>
               <h2 id="offer-h" className="h-section">Featured Products</h2>
             </div>
-            <Button to="/categories" variant="outline" icon="arrowRight" size="sm">View All</Button>
+            <Button to="/products" variant="outline" icon="arrowRight" size="sm">View All</Button>
           </Reveal>
           <div className="card-grid">
-            {PRODUCTS.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 4) * 90}>
+            {FEATURED.map((p, i) => (
+              <Reveal key={p.slug} delay={(i % 4) * 90}>
                 <ProductCard product={p} />
               </Reveal>
             ))}
             <Reveal delay={270}>
-              <Link to="/categories" className="promo-card lift">
+              <Link to="/products" className="promo-card lift">
                 <span className="promo-card__title">See the full catalogue</span>
                 <span className="promo-card__foot">
-                  Spices, grains, snacks, wellness and more from all our brands.
+                  Frozen seafood, vegetables, spices, grains and more from all our brands.
                   <span className="promo-card__arrow para" aria-hidden="true"><Icon name="arrowRight" size={20} strokeWidth={2.6} /></span>
                 </span>
               </Link>
@@ -151,8 +154,8 @@ export default function Home() {
       </section>
 
       <CtaCard
-        title="Ready to stock authentic Kerala foods?"
-        text="Open a trade account and get access to our full range, pricing and delivery schedule."
+        title="Ready to stock your freezer aisle?"
+        text="Open a trade account and get access to our full frozen and dry range, pricing and delivery schedule."
       />
     </>
   );

@@ -22,7 +22,7 @@ export const whatsappLink = () =>
 export const NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About Us' },
-  { to: '/categories', label: 'Categories' },
+  { to: '/products', label: 'Products' },
   { to: '/vendor-partners', label: 'Vendor Partners' },
   { to: '/contact', label: 'Contact Us' },
 ];

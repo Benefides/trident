@@ -5,7 +5,7 @@ import Icon from '../components/Icon.jsx';
 import { Button, Eyebrow, IconChip } from '../components/ui.jsx';
 import { PageBanner } from '../components/sections.jsx';
 import { SITE } from '../data/site.js';
-import { IMAGES } from '../data/products.js';
+import { IMAGES } from '../data/catalog.js';
 import { submitForm, validate } from '../lib/forms.js';
 import usePageTitle from '../hooks/usePageTitle.js';
 

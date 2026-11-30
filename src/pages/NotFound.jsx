@@ -1,6 +1,6 @@
 import { Button } from '../components/ui.jsx';
 import { PageBanner } from '../components/sections.jsx';
-import { IMAGES } from '../data/products.js';
+import { IMAGES } from '../data/catalog.js';
 import usePageTitle from '../hooks/usePageTitle.js';
 
 export default function NotFound() {

@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/logos/trident.png';
 import { NAV, SITE } from '../data/site.js';
+import { categoryPath, getCategories } from '../lib/catalog.js';
 import Icon from './Icon.jsx';
 import { Stripe } from './ui.jsx';
 
-const FOOTER_CATEGORIES = ['Frozen Breakfast', 'Snacks & Sweets', 'Breads', 'Spices & Masalas', 'Rice & Grains', 'Ayurveda & Wellness'];
+const FOOTER_CATEGORIES = getCategories().slice(0, 6);
 
 export default function Footer() {
   return (
@@ -17,8 +18,8 @@ export default function Footer() {
             <img src={logo} alt="Trident Exim LLC" />
           </Link>
           <p style={{ fontSize: 15, lineHeight: 1.7, maxWidth: 300 }}>
-            Based in Mount Prospect, Illinois, Trident Exim LLC directly imports and distributes authentic Kerala and
-            South Indian food brands to retailers and restaurants.
+            Based in Mount Prospect, Illinois, Trident Exim LLC directly imports frozen seafood, frozen vegetables and
+            major Indian food brands like Double Horse for retailers and restaurants.
           </p>
         </div>
 
@@ -33,7 +34,7 @@ export default function Footer() {
         <nav aria-label="Categories">
           <h2><span style={{ background: 'var(--green)' }} />Categories</h2>
           {FOOTER_CATEGORIES.map((c) => (
-            <Link key={c} to="/categories">{c}</Link>
+            <Link key={c.slug} to={categoryPath(c)}>{c.name}</Link>
           ))}
         </nav>
 

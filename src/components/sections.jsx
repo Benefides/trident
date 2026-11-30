@@ -1,11 +1,13 @@
+import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { SITE } from '../data/site.js';
+import { getCategory, productPath } from '../lib/catalog.js';
 import Reveal from './Reveal.jsx';
 import Icon from './Icon.jsx';
 import { Button, Parallax, Tag } from './ui.jsx';
 
-/** Inner-page header with a fixed (parallax) product photo behind it. */
-export function PageBanner({ title, crumb, text, image, bars = ['var(--red)', 'var(--green)'] }) {
+/** Inner-page header with a fixed (parallax) product photo behind it. `parents` adds breadcrumb steps: [{ to, label }]. */
+export function PageBanner({ title, crumb, text, image, parents = [], bars = ['var(--red)', 'var(--green)'] }) {
   return (
     <section className="page-banner has-parallax" aria-labelledby="page-title">
       <Parallax image={image} tint="ink-soft" />
@@ -15,6 +17,12 @@ export function PageBanner({ title, crumb, text, image, bars = ['var(--red)', 'v
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link to="/">Home</Link>
           <span className="breadcrumb__sep" aria-hidden="true" />
+          {parents.map((p) => (
+            <Fragment key={p.to}>
+              <Link to={p.to}>{p.label}</Link>
+              <span className="breadcrumb__sep" aria-hidden="true" />
+            </Fragment>
+          ))}
           <span aria-current="page" style={{ color: 'var(--white)' }}>{crumb || title}</span>
         </nav>
         <h1 id="page-title">{title}</h1>
@@ -24,27 +32,29 @@ export function PageBanner({ title, crumb, text, image, bars = ['var(--red)', 'v
   );
 }
 
-export function ProductCard({ product, enquire = false }) {
-  const body = (
-    <>
+/** Links to the product's own page. `detailed` adds the pack size and a "View" cue in a footer row. */
+export function ProductCard({ product, detailed = false }) {
+  const category = getCategory(product.category);
+  return (
+    <Link to={productPath(product)} className="product-card lift">
       <div className="product-card__media zoom">
-        <img src={product.image} alt={product.name} loading="lazy" />
+        <img src={product.image} alt={`${product.brand} ${product.name}`} loading="lazy" />
       </div>
       <div className="product-card__body">
-        <Tag color="blue" small>{product.category}</Tag>
+        {category && <Tag color="blue" small>{category.name}</Tag>}
         <span className="product-card__name">{product.name}</span>
-        <span className="small-muted">{product.desc}{enquire ? '' : ` · ${product.weight}`}</span>
-        {enquire && (
+        <span className="small-muted">{product.desc}{detailed ? '' : ` · ${product.packSize}`}</span>
+        {detailed && (
           <div className="product-card__foot">
-            <span className="product-card__weight">{product.weight}</span>
-            <Button to="/contact" size="sm" variant="primary" aria-label={`Enquire about ${product.name}`}>Enquire</Button>
+            <span className="product-card__weight">{product.packSize}</span>
+            <span className="btn btn--primary btn--sm" aria-hidden="true">
+              <span>View<Icon name="arrowRight" size={18} strokeWidth={2.4} /></span>
+            </span>
           </div>
         )}
       </div>
-    </>
+    </Link>
   );
-  if (enquire) return <article className="product-card lift">{body}</article>;
-  return <Link to="/categories" className="product-card lift">{body}</Link>;
 }
 
 export function BrochureBand({ image, title, text }) {

@@ -2,13 +2,13 @@ import BrandMarquee from '../components/BrandMarquee.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { Eyebrow, Parallax, Tricolor } from '../components/ui.jsx';
 import { CtaCard, PageBanner } from '../components/sections.jsx';
-import { IMAGES } from '../data/products.js';
+import { IMAGES } from '../data/catalog.js';
 import { IMPORTED_BRAND_COUNT } from '../data/brands.js';
 import usePageTitle from '../hooks/usePageTitle.js';
 
 const MVV = [
   { n: '01', title: 'Mission', bg: 'var(--red)', text: 'To bring authentic, high-quality Indian food to every customer we serve — reliably and at fair prices.' },
-  { n: '02', title: 'Vision', bg: 'var(--green-dark)', text: "To be the most trusted bridge between Kerala's food makers and markets around the world." },
+  { n: '02', title: 'Vision', bg: 'var(--green-dark)', text: "To be the most trusted bridge between India's food makers and markets around the world." },
   { n: '03', title: 'Values', bg: 'var(--blue)', text: 'Authenticity, consistency and honest partnership — with our brands and with every customer.' },
 ];
 
@@ -26,7 +26,7 @@ export default function About() {
       <PageBanner
         title="Who We Are"
         crumb="About Us"
-        text="An importer and distributor connecting Kerala's favourite food brands with stores and kitchens across the USA."
+        text="A direct importer bringing frozen seafood, frozen vegetables and major Indian food brands to stores and kitchens across the USA."
         image={IMAGES.kumbilappam}
       />
 
@@ -35,15 +35,16 @@ export default function About() {
         <div className="container grid-2">
           <Reveal dir="left" className="stack">
             <Eyebrow color="red">Our Story</Eyebrow>
-            <h2 id="story-h" className="h-section">Rooted in Kerala. Built for wholesale.</h2>
+            <h2 id="story-h" className="h-section">Frozen first. Built for wholesale.</h2>
             <p className="body-muted">
-              Trident Exim LLC was founded in [YEAR] with a simple goal: make authentic Kerala and South Indian food easy
-              to find, wherever our customers are.
+              Trident Exim LLC was founded in [YEAR] with a simple goal: make quality frozen foods and trusted Indian brands
+              easy to stock, wherever our customers are.
             </p>
             <p className="body-muted">
               From our base in Mount Prospect, Illinois, we directly import and distribute {IMPORTED_BRAND_COUNT} established
-              brands — including Eastern, Double Horse, Triveni, Brahmins and Kalan Ayurveda — alongside our featured Tasty
-              Eats frozen range, supplying [NUMBER] retail and food-service customers across [REGION].
+              brands — including Double Horse, Eastern, Triveni, Brahmins and Kalan Ayurveda. Our focus is frozen seafood and
+              vegetables, alongside our featured Tasty Eats range, supplying [NUMBER] retail and food-service customers
+              across [REGION].
             </p>
             <p className="body-muted">Every order is handled by a team that knows the products, the brands and the people who buy them.</p>
           </Reveal>

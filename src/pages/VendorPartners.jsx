@@ -3,7 +3,7 @@ import Reveal from '../components/Reveal.jsx';
 import { Button, Eyebrow, Tag } from '../components/ui.jsx';
 import { PageBanner } from '../components/sections.jsx';
 import { BRANDS, IMPORTED_BRAND_COUNT } from '../data/brands.js';
-import { IMAGES } from '../data/products.js';
+import { IMAGES } from '../data/catalog.js';
 import usePageTitle from '../hooks/usePageTitle.js';
 
 export default function VendorPartners() {
@@ -12,7 +12,7 @@ export default function VendorPartners() {
     <>
       <PageBanner
         title="Vendor Partners"
-        text={`${IMPORTED_BRAND_COUNT} trusted Kerala and South Indian brands, directly imported and distributed by Trident Exim LLC — plus our featured Tasty Eats range.`}
+        text={`${IMPORTED_BRAND_COUNT} trusted Indian brands including Double Horse, directly imported and distributed by Trident Exim LLC — plus our featured Tasty Eats range.`}
         image={IMAGES.kozhukatta}
         bars={['var(--blue)', 'var(--red)']}
       />

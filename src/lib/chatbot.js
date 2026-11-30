@@ -36,10 +36,17 @@ const RULES = [
     }),
   },
   {
+    test: /seafood|fish|prawn|shrimp|vegetable|veggie/,
+    reply: () => ({
+      text: 'Frozen seafood and frozen vegetables are our specialty. Ask us for the current product list, pack sizes and trade prices.',
+      link: { label: 'See the frozen range', to: '/products' },
+    }),
+  },
+  {
     test: /product|range|catalog|frozen|puttu|porotta|parotta|idiyappam|coconut|spice|rice|snack|ayurved/,
     reply: () => ({
-      text: 'Our Tasty Eats frozen range includes puttu, idiyappam, kozhukatta, kumbilappam, Malabar porotta and grated coconut — plus spices, grains, snacks and Ayurvedic products from our brand partners.',
-      link: { label: 'Browse categories', to: '/categories' },
+      text: 'We specialise in frozen foods: seafood, vegetables and our Tasty Eats range (puttu, idiyappam, Malabar porotta and more) — plus spices, grains and snacks from brands like Double Horse.',
+      link: { label: 'Browse products', to: '/products' },
     }),
   },
   {

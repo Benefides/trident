@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BRANDS } from '../data/brands.js';
-import { IMAGES } from '../data/products.js';
+import { IMAGES } from '../data/catalog.js';
 import { Button, Tag } from './ui.jsx';
 import Icon from './Icon.jsx';
 
 const INTERVAL_MS = 6000;
-const heroBrands = ['Eastern', 'Triveni Grains', 'Kalan Ayurveda', "Kozhikoden's", 'Brahmins', 'Kitchen Treasures']
+const heroBrands = ['Double Horse', 'Eastern', 'Triveni Grains', "Kozhikoden's", 'Brahmins', 'Kitchen Treasures']
   .map((n) => BRANDS.find((b) => b.name === n))
   .filter(Boolean);
 
@@ -13,9 +13,9 @@ const SLIDES = [
   {
     tag: { color: 'red', text: 'Importer & Distributor' },
     title: (<>Connecting the world <span className="accent-sky">with foods</span></>),
-    text: 'Authentic Kerala and South Indian foods from trusted brands — directly imported, and delivered to retailers and restaurants.',
+    text: 'Frozen seafood, frozen vegetables and major brands like Double Horse — directly imported, and delivered to retailers and restaurants.',
     ctas: [
-      { to: '/categories', label: 'Explore Categories', variant: 'primary', icon: 'arrowRight' },
+      { to: '/products', label: 'Explore Products', variant: 'primary', icon: 'arrowRight' },
       { to: '/become-a-customer', label: 'Become a Customer', variant: 'outline-light' },
     ],
     image: IMAGES.porotta,
@@ -27,7 +27,7 @@ const SLIDES = [
     tag: { color: 'green', text: 'Frozen · Ready to Eat' },
     title: (<>Kerala breakfasts, <span className="accent-lime">frozen fresh</span></>),
     text: 'Puttu, idiyappam, kozhukatta and kumbilappam from Tasty Eats — heat, serve and enjoy home-style taste in minutes.',
-    ctas: [{ to: '/categories', label: 'View Frozen Range', variant: 'primary', icon: 'arrowRight' }],
+    ctas: [{ to: '/products?category=frozen-kerala-favourites', label: 'View Frozen Range', variant: 'primary', icon: 'arrowRight' }],
     image: IMAGES.whitePuttu,
     alt: 'Tasty Eats White Puttu steamed rice cake',
     shadow: 'var(--green)',
@@ -36,7 +36,7 @@ const SLIDES = [
   {
     tag: { color: 'blue', text: 'Vendor Partners' },
     title: (<>Twelve brands. <span className="accent-sky">One partner.</span></>),
-    text: 'From Eastern spices to Triveni grains and Kalan Ayurveda — one order, one supplier, one delivery schedule.',
+    text: 'From Double Horse and Eastern to Triveni grains — one order, one supplier, one delivery schedule.',
     ctas: [{ to: '/vendor-partners', label: 'Meet Our Brands', variant: 'primary', icon: 'arrowRight' }],
     logos: true,
   },
