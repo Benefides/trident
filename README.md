@@ -17,7 +17,7 @@ npm run preview   # serve the production build locally
 | --- | --- |
 | `/` | Home — hero carousel, value points, about summary, brochure band, featured products, stats, brand marquee, CTA |
 | `/about` | About Us — story, mission/vision/values, what sets us apart, brand marquee |
-| `/products` | Products — frozen range, product grid filtered by `?category=<slug>`, pantry categories, brochure band (`/categories` redirects here) |
+| `/products` | Products — frozen range, product grid filtered by `?category=<slug>` and `?brand=<name>`, pantry categories, brochure band (`/categories` redirects here) |
 | `/products/:slug` | One product — photo, brand, pack size, storage, enquiry buttons, related products |
 | `/vendor-partners` | Vendor Partners — brand marquee, brand grid, "for brands" panel |
 | `/become-a-customer` | Trade account application form |
@@ -30,6 +30,7 @@ npm run preview   # serve the production build locally
 | Phone, WhatsApp number, address, email, hours, brochure link | `src/data/site.js` |
 | Brand list and logos (add the KPN Ayurvedics logo here) | `src/data/brands.js` + `src/assets/brands/` |
 | Categories and products (frozen seafood and vegetables are waiting for products and photos) | `src/data/catalog.js` + `src/assets/products/` |
+| Brand pack shots (Double Horse, Brahmins, Kalan Ayurveda) | `src/assets/products/<product slug>.jpg`, 800×600 on white; picked up automatically by slug |
 | Hero carousel slides and timing | `src/components/HeroCarousel.jsx` |
 | Chat assistant answers and quick replies | `src/lib/chatbot.js` |
 | Colours, fonts, spacing | `:root` variables at the top of `src/styles/global.css` |

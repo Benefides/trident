@@ -1,9 +1,11 @@
+import { Link } from 'react-router-dom';
 import BrandMarquee from '../components/BrandMarquee.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { Button, Eyebrow, Tag } from '../components/ui.jsx';
 import { PageBanner } from '../components/sections.jsx';
 import { BRANDS, IMPORTED_BRAND_COUNT } from '../data/brands.js';
-import { IMAGES } from '../data/catalog.js';
+import { IMAGES, SHOWCASE } from '../data/catalog.js';
+import { getProducts } from '../lib/catalog.js';
 import usePageTitle from '../hooks/usePageTitle.js';
 
 export default function VendorPartners() {
@@ -13,7 +15,7 @@ export default function VendorPartners() {
       <PageBanner
         title="Vendor Partners"
         text={`${IMPORTED_BRAND_COUNT} trusted Indian brands including Double Horse, directly imported and distributed by Trident Exim LLC — plus our featured Tasty Eats range.`}
-        image={IMAGES.kozhukatta}
+        image={SHOWCASE.wallAlt}
         bars={['var(--blue)', 'var(--red)']}
       />
 
@@ -29,24 +31,29 @@ export default function VendorPartners() {
             <p className="body-muted">Every brand here is imported directly by us — no middlemen — so products stay in stock and fresh on your shelves.</p>
           </Reveal>
           <ul className="plain brand-grid">
-            {BRANDS.map((b, i) => (
-              <Reveal as="li" key={b.name} delay={(i % 4) * 90}>
-                <div className="brand-card">
-                  <div className="brand-card__tile">
-                    {b.logo ? (
-                      <img src={b.logo} alt={`${b.name} logo`} loading="lazy" />
-                    ) : (
-                      <span className="brand-card__pending">
-                        <span className="brand-tile__text" style={{ fontSize: 34 }}>{b.name}</span>
-                        <small>[LOGO TO COME]</small>
-                      </span>
-                    )}
-                    {b.featured && <span className="brand-card__flag">Featured</span>}
-                  </div>
-                  <span className="brand-card__name">{b.name}</span>
-                </div>
-              </Reveal>
-            ))}
+            {BRANDS.map((b, i) => {
+              const n = getProducts({ brand: b.name }).length;
+              const Card = n ? Link : 'div';
+              return (
+                <Reveal as="li" key={b.name} delay={(i % 4) * 90}>
+                  <Card className="brand-card" {...(n ? { to: `/products?brand=${encodeURIComponent(b.name)}` } : {})}>
+                    <div className="brand-card__tile">
+                      {b.logo ? (
+                        <img src={b.logo} alt={`${b.name} logo`} loading="lazy" />
+                      ) : (
+                        <span className="brand-card__pending">
+                          <span className="brand-tile__text" style={{ fontSize: 34 }}>{b.name}</span>
+                          <small>[LOGO TO COME]</small>
+                        </span>
+                      )}
+                      {b.spotlight && <span className="brand-card__flag">Featured</span>}
+                    </div>
+                    <span className="brand-card__name">{b.name}</span>
+                    {n > 0 && <span className="category-card__count">View {n} products</span>}
+                  </Card>
+                </Reveal>
+              );
+            })}
           </ul>
         </div>
       </section>

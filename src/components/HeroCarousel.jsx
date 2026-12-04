@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BRANDS } from '../data/brands.js';
-import { IMAGES } from '../data/catalog.js';
+import { IMAGES, SHOWCASE } from '../data/catalog.js';
 import { Button, Tag } from './ui.jsx';
 import Icon from './Icon.jsx';
 
 const INTERVAL_MS = 6000;
-const heroBrands = ['Double Horse', 'Eastern', 'Triveni Grains', "Kozhikoden's", 'Brahmins', 'Kitchen Treasures']
+const heroBrands = ['Double Horse', 'Brahmins', 'Kalan Ayurveda', 'Eastern', 'Triveni Grains', "Kozhikoden's"]
   .map((n) => BRANDS.find((b) => b.name === n))
   .filter(Boolean);
 
@@ -13,32 +13,42 @@ const SLIDES = [
   {
     tag: { color: 'red', text: 'Importer & Distributor' },
     title: (<>Connecting the world <span className="accent-sky">with foods</span></>),
-    text: 'Frozen seafood, frozen vegetables and major brands like Double Horse — directly imported, and delivered to retailers and restaurants.',
+    text: 'Double Horse rice, flours, masalas and pickles, plus frozen seafood and vegetables — directly imported, and delivered to retailers and restaurants.',
     ctas: [
-      { to: '/products', label: 'Explore Products', variant: 'primary', icon: 'arrowRight' },
+      { to: '/products?brand=Double+Horse', label: 'Explore Double Horse', variant: 'primary', icon: 'arrowRight' },
       { to: '/become-a-customer', label: 'Become a Customer', variant: 'outline-light' },
     ],
-    image: IMAGES.porotta,
-    alt: 'Tasty Eats Malabar Porotta family pack',
-    shadow: 'var(--blue)',
-    badge: { color: 'var(--green)', text: 'Malabar Porotta · 12 pcs' },
+    image: SHOWCASE.doubleHorse,
+    alt: 'Double Horse Matta rice, atta, appam podi, masalas and mango pickle',
+    shadow: 'var(--red)',
+    badge: { color: 'var(--green)', text: 'Double Horse · Direct Import' },
   },
   {
-    tag: { color: 'green', text: 'Frozen · Ready to Eat' },
-    title: (<>Kerala breakfasts, <span className="accent-lime">frozen fresh</span></>),
-    text: 'Puttu, idiyappam, kozhukatta and kumbilappam from Tasty Eats — heat, serve and enjoy home-style taste in minutes.',
-    ctas: [{ to: '/products?category=frozen-kerala-favourites', label: 'View Frozen Range', variant: 'primary', icon: 'arrowRight' }],
-    image: IMAGES.whitePuttu,
-    alt: 'Tasty Eats White Puttu steamed rice cake',
+    tag: { color: 'green', text: 'Brahmins Snacks' },
+    title: (<>South Indian teatime, <span className="accent-lime">no palm oil</span></>),
+    text: 'Banana chips, mixtures and murukku from Brahmins — 100% vegetarian, with no maida and no added preservatives.',
+    ctas: [{ to: '/products?brand=Brahmins', label: 'View Brahmins Snacks', variant: 'primary', icon: 'arrowRight' }],
+    image: SHOWCASE.brahmins,
+    alt: 'Brahmins banana chips, Bombay mixture, murukku, kara boondi and tapioca sticks',
     shadow: 'var(--green)',
-    badge: { color: 'var(--red)', text: 'Heat & Eat · Keep Frozen' },
+    badge: { color: 'var(--red)', text: 'Brahmins · 150 g packs' },
   },
   {
     tag: { color: 'blue', text: 'Vendor Partners' },
     title: (<>Twelve brands. <span className="accent-sky">One partner.</span></>),
-    text: 'From Double Horse and Eastern to Triveni grains — one order, one supplier, one delivery schedule.',
+    text: 'From Double Horse and Brahmins to Kalan Ayurveda — one order, one supplier, one delivery schedule.',
     ctas: [{ to: '/vendor-partners', label: 'Meet Our Brands', variant: 'primary', icon: 'arrowRight' }],
     logos: true,
+  },
+  {
+    tag: { color: 'green', text: 'Frozen · Ready to Eat' },
+    title: (<>South Indian breakfasts, <span className="accent-lime">frozen fresh</span></>),
+    text: 'Puttu, idiyappam, kozhukatta and kumbilappam — heat, serve and enjoy home-style taste in minutes.',
+    ctas: [{ to: '/products?category=frozen-kerala-favourites', label: 'View Frozen Range', variant: 'primary', icon: 'arrowRight' }],
+    image: IMAGES.whitePuttu,
+    alt: 'Tasty Eats White Puttu steamed rice cake',
+    shadow: 'var(--blue)',
+    badge: { color: 'var(--red)', text: 'Heat & Eat · Keep Frozen' },
   },
 ];
 
@@ -79,7 +89,7 @@ export default function HeroCarousel() {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      <div className="parallax" style={{ backgroundImage: `url(${IMAGES.kozhukatta})` }} aria-hidden="true" />
+      <div className="parallax" style={{ backgroundImage: `url(${SHOWCASE.wall})` }} aria-hidden="true" />
       <div className="parallax-tint" style={{ background: 'rgba(10,18,32,0.88)' }} aria-hidden="true" />
       <div className="hero__band hero__band--panel" aria-hidden="true" />
       <div className="hero__band hero__band--red" aria-hidden="true" />

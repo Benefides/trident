@@ -23,14 +23,14 @@ export default function ProductDetail() {
         title={product.name}
         parents={parents}
         text={`${product.brand} · ${product.desc}`}
-        image={product.image}
+        image={product.packShot ? null : product.image}
         bars={['var(--blue)', 'var(--green)']}
       />
 
       <section className="section" aria-labelledby="details-h">
         <div className="container grid-2" style={{ alignItems: 'center' }}>
           <Reveal dir="left">
-            <img className="clip-para product-hero__img" src={product.image} alt={`${product.brand} ${product.name}`} />
+            <img className={`clip-para product-hero__img${product.packShot ? ' product-hero__img--pack' : ''}`} src={product.image} alt={`${product.brand} ${product.name}`} />
           </Reveal>
           <Reveal dir="right" className="stack" style={{ gap: 22 }}>
             {category && <Tag color="blue">{category.name}</Tag>}
@@ -38,7 +38,7 @@ export default function ProductDetail() {
             <p className="body-muted">{product.desc}</p>
             <dl className="spec-list">
               <dt>Brand</dt><dd>{product.brand}</dd>
-              <dt>Pack size</dt><dd>{product.packSize}</dd>
+              <dt>Pack size</dt><dd>{product.packSize || 'On request'}</dd>
               <dt>Storage</dt><dd>{category?.storage === 'frozen' ? 'Keep frozen' : 'Store in a cool, dry place'}</dd>
               <dt>Price</dt><dd>Trade pricing on request</dd>
             </dl>

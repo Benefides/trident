@@ -43,9 +43,9 @@ const RULES = [
     }),
   },
   {
-    test: /product|range|catalog|frozen|puttu|porotta|parotta|idiyappam|coconut|spice|rice|snack|ayurved/,
+    test: /product|range|catalog|frozen|puttu|porotta|parotta|idiyappam|coconut|spice|masala|rice|flour|snack|chips|pickle|payasam|ayurved/,
     reply: () => ({
-      text: 'We specialise in frozen foods: seafood, vegetables and our Tasty Eats range (puttu, idiyappam, Malabar porotta and more) — plus spices, grains and snacks from brands like Double Horse.',
+      text: 'We specialise in frozen foods: seafood, vegetables and our Tasty Eats range (puttu, idiyappam, Malabar porotta and more). We also carry Double Horse masalas, rice, flours, pickles and payasam mixes, Brahmins snacks and Kalan Ayurveda products.',
       link: { label: 'Browse products', to: '/products' },
     }),
   },

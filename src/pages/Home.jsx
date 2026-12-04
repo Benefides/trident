@@ -5,12 +5,16 @@ import { Button, Eyebrow, IconChip, Parallax } from '../components/ui.jsx';
 import { BrochureBand, CheckItem, CtaCard, ProductCard } from '../components/sections.jsx';
 import Icon from '../components/Icon.jsx';
 import { Link } from 'react-router-dom';
-import { IMAGES } from '../data/catalog.js';
+import { SHOWCASE } from '../data/catalog.js';
 import { IMPORTED_BRAND_COUNT } from '../data/brands.js';
-import { getProducts } from '../lib/catalog.js';
+import { getProduct } from '../lib/catalog.js';
 import usePageTitle from '../hooks/usePageTitle.js';
 
-const FEATURED = getProducts().slice(0, 7);
+// Double Horse first, then the other partner brands and one frozen favourite.
+const FEATURED = [
+  'dh-palakkadan-matta-rice', 'dh-fish-masala', 'dh-cut-mango-pickle', 'dh-appam-idiyappam-pathiri-podi',
+  'br-banana-chips-salted', 'ka-murivenna', 'malabar-porotta',
+].map(getProduct).filter(Boolean);
 
 const VALUES = [
   { icon: 'star', color: 'red', title: 'Direct Import', text: 'Imported directly from major brands like Double Horse — no middlemen between the maker and your shelf.' },
@@ -56,8 +60,8 @@ export default function Home() {
         <div className="container grid-2">
           <Reveal dir="left">
             <div className="collage">
-              <img className="collage__a clip-para" src={IMAGES.kozhukatta} alt="Tasty Eats Kozhukatta sweet rice dumplings" loading="lazy" />
-              <img className="collage__b clip-para" src={IMAGES.idiyappam} alt="Tasty Eats Brown Idiyappam steamed rice noodles" loading="lazy" />
+              <img className="collage__a clip-para" src={SHOWCASE.appamPodi} alt="Double Horse Appam Idiyappam Pathiri Podi, roasted rice flour" loading="lazy" />
+              <img className="collage__b clip-para" src={SHOWCASE.fishMasala} alt="Double Horse Fish Masala" loading="lazy" />
               <div className="collage__badge para">
                 <div>
                   <span className="collage__num">{IMPORTED_BRAND_COUNT}</span>
@@ -71,14 +75,15 @@ export default function Home() {
             <h2 id="about-h" className="h-section">Frozen foods and trusted brands, imported direct</h2>
             <p className="body-muted">
               Based in Mount Prospect, Illinois, Trident Exim LLC is a direct importer of major Indian food brands such as
-              Double Horse, specialising in frozen foods — seafood, vegetables and ready-to-eat favourites. We work closely
+              Double Horse, Brahmins and Kalan Ayurveda, specialising in frozen foods — seafood, vegetables and ready-to-eat
+              favourites. We work closely
               with manufacturers and retailers to keep popular products in stock and introduce new ones to the market.
             </p>
             <ul className="plain checklist">
-              <CheckItem>Frozen seafood</CheckItem>
-              <CheckItem>Frozen vegetables</CheckItem>
-              <CheckItem>Frozen Kerala favourites</CheckItem>
-              <CheckItem>Spices, grains &amp; pantry staples</CheckItem>
+              <CheckItem>Double Horse rice, flours &amp; masalas</CheckItem>
+              <CheckItem>South Indian pickles &amp; payasam mixes</CheckItem>
+              <CheckItem>Brahmins snacks &amp; Kalan Ayurveda</CheckItem>
+              <CheckItem>Frozen seafood, vegetables &amp; more</CheckItem>
             </ul>
             <Button to="/about" variant="dark" icon="arrowRight" style={{ marginTop: 10 }}>Read More</Button>
           </Reveal>
@@ -86,9 +91,9 @@ export default function Home() {
       </section>
 
       <BrochureBand
-        image={IMAGES.porotta}
+        image={SHOWCASE.wallAlt}
         title="Frozen and dry. One supplier."
-        text="Browse our frozen seafood, vegetables, ready-to-eat foods and pantry staples in one brochure."
+        text="Double Horse, Brahmins, Kalan Ayurveda and our frozen range, with every pack size, in one brochure."
       />
 
       {/* Featured products */}
@@ -111,7 +116,7 @@ export default function Home() {
               <Link to="/products" className="promo-card lift">
                 <span className="promo-card__title">See the full catalogue</span>
                 <span className="promo-card__foot">
-                  Frozen seafood, vegetables, spices, grains and more from all our brands.
+                  Double Horse, Brahmins, Kalan Ayurveda and more: 90+ products across every aisle.
                   <span className="promo-card__arrow para" aria-hidden="true"><Icon name="arrowRight" size={20} strokeWidth={2.6} /></span>
                 </span>
               </Link>
@@ -122,7 +127,7 @@ export default function Home() {
 
       {/* Stats on a parallax background */}
       <section className="stats has-parallax" aria-label="Trident Exim in numbers">
-        <Parallax image={IMAGES.idiyappam} tint="ink" />
+        <Parallax image={SHOWCASE.wall} tint="ink" />
         <div className="container stats__grid">
           {STATS.map((s, i) => (
             <Reveal key={s.label} delay={i * 110}>
@@ -154,8 +159,8 @@ export default function Home() {
       </section>
 
       <CtaCard
-        title="Ready to stock your freezer aisle?"
-        text="Open a trade account and get access to our full frozen and dry range, pricing and delivery schedule."
+        title="Ready to stock Double Horse and more?"
+        text="Open a trade account for Double Horse, Brahmins, Kalan Ayurveda and our full frozen range, with pricing and a delivery schedule."
       />
     </>
   );

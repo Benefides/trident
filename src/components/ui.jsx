@@ -61,7 +61,7 @@ export function Stripe() {
 export function Parallax({ image, tint = 'ink' }) {
   return (
     <>
-      <div className="parallax" style={{ backgroundImage: `url(${image})` }} aria-hidden="true" />
+      {image && <div className="parallax" style={{ backgroundImage: `url(${image})` }} aria-hidden="true" />}
       <div className={`parallax-tint tint-${tint}`} aria-hidden="true" />
     </>
   );

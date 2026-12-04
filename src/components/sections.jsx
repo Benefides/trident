@@ -9,7 +9,7 @@ import { Button, Parallax, Tag } from './ui.jsx';
 /** Inner-page header with a fixed (parallax) product photo behind it. `parents` adds breadcrumb steps: [{ to, label }]. */
 export function PageBanner({ title, crumb, text, image, parents = [], bars = ['var(--red)', 'var(--green)'] }) {
   return (
-    <section className="page-banner has-parallax" aria-labelledby="page-title">
+    <section className="page-banner has-parallax" aria-labelledby="page-title" style={image ? undefined : { background: 'var(--ink)' }}>
       <Parallax image={image} tint="ink-soft" />
       <div className="page-banner__bar" style={{ right: 'calc(48% - 6px)', width: 16, background: bars[0] }} aria-hidden="true" />
       <div className="page-banner__bar" style={{ right: 'calc(48% + 22px)', width: 8, background: bars[1] }} aria-hidden="true" />
@@ -43,10 +43,10 @@ export function ProductCard({ product, detailed = false }) {
       <div className="product-card__body">
         {category && <Tag color="blue" small>{category.name}</Tag>}
         <span className="product-card__name">{product.name}</span>
-        <span className="small-muted">{product.desc}{detailed ? '' : ` · ${product.packSize}`}</span>
+        <span className="small-muted">{product.desc}{detailed || !product.packSize ? '' : ` · ${product.packSize}`}</span>
         {detailed && (
           <div className="product-card__foot">
-            <span className="product-card__weight">{product.packSize}</span>
+            <span className="product-card__weight">{product.packSize || product.brand}</span>
             <span className="btn btn--primary btn--sm" aria-hidden="true">
               <span>View<Icon name="arrowRight" size={18} strokeWidth={2.4} /></span>
             </span>
