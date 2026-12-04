@@ -22,12 +22,12 @@ const VALUES = [
   { icon: 'shield', color: 'blue', title: 'Partner-First Service', text: 'Dependable supply, clear communication and dedicated support for every account.' },
 ];
 
-// Replace the [XX] placeholders with the client's real figures.
+// TODO: placeholder figures — replace with the client's real numbers.
 const STATS = [
   { num: String(IMPORTED_BRAND_COUNT), label: 'Partner brands', bar: 'var(--red)' },
-  { num: '[XX]+', label: 'Products in range', bar: 'var(--green)' },
-  { num: '[XX]+', label: 'Retail customers', bar: 'var(--sky)' },
-  { num: '[XX]', label: 'Containers per year', bar: 'var(--white)' },
+  { num: '250+', label: 'Products in range', bar: 'var(--green)' },
+  { num: '150+', label: 'Retail customers', bar: 'var(--sky)' },
+  { num: '40+', label: 'Containers per year', bar: 'var(--white)' },
 ];
 
 export default function Home() {
